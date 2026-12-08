@@ -1,0 +1,39 @@
+# Python 3.13 compatible (tested on 3.13.x). Install PyTorch FIRST, see README:
+#   Windows : pip install torch torchvision          (PyPI wheels for Windows are CPU-only)
+#   Linux   : pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.5
+torchvision>=0.20
+
+# Web / API
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pydantic>=2.8
+pydantic-settings>=2.4
+
+# Database
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg2-binary>=2.9.10
+
+# Security
+bcrypt>=4.2
+PyJWT>=2.9
+
+# Computer vision / ML
+ultralytics>=8.4          # YOLO26 detector + ByteTrack tracker
+lap>=0.5.12               # ByteTrack assignment solver (has cp313 wheels)
+opencv-python-headless>=4.10
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+xgboost>=2.1
+scipy>=1.13
+matplotlib>=3.8
+pyyaml>=6
+requests>=2.32
+psutil>=5.9
+imageio-ffmpeg>=0.5       # bundled ffmpeg -> browser-playable H.264 evidence clips
+
+# Reports
+reportlab>=4.2

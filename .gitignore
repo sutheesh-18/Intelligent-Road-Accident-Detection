@@ -1,0 +1,35 @@
+# secrets / environments
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+node_modules/
+frontend/dist/
+# runtime data
+storage/*
+!storage/*/
+storage/*/*
+!storage/*/.gitkeep
+!storage/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+# datasets & weights (large / licensed) - see docs/DATASETS.md and README
+datasets/raw/*
+datasets/processed/*
+datasets/train/*
+datasets/validation/*
+datasets/test/*
+!datasets/**/.gitkeep
+datasets/vehicle_data.yaml
+ai_models/*/*.pt
+ai_models/*/*.onnx
+ai_models/*/severity_xgb*.json
+tests/data/*.mp4
+training/runs/
+*.log
+.DS_Store
+runs/

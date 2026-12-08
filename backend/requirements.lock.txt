@@ -1,0 +1,28 @@
+# Exact versions the project was verified with (Python 3.13.18, Linux x86_64, CPU).
+# Reference only - install with: pip install -r requirements.txt
+torch==2.14.1
+torchvision==0.29.2
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+pydantic-settings==2.16.3
+starlette==1.10.0
+sqlalchemy==2.1.9
+alembic==1.20.1
+psycopg2-binary==2.9.13
+bcrypt==5.0.0
+PyJWT==2.15.1
+ultralytics==8.4.223
+lap==0.5.14
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+scipy==1.18.1
+matplotlib==3.11.2
+reportlab==5.1.2
+imageio-ffmpeg==0.8.2
+pytest==9.2.0
+httpx==0.29.0

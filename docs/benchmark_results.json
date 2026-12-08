@@ -1,0 +1,65 @@
+{
+  "video": "car-detection.mp4",
+  "device": "cpu",
+  "results": [
+    {
+      "imgsz": 320,
+      "frame_stride": 1,
+      "processed_frames": 377,
+      "processing_fps": 30.73,
+      "latency_ms_mean": 28.5,
+      "latency_ms_p95": 32.2,
+      "source_frames_per_s": 30.7
+    },
+    {
+      "imgsz": 320,
+      "frame_stride": 2,
+      "processed_frames": 189,
+      "processing_fps": 36.83,
+      "latency_ms_mean": 22.5,
+      "latency_ms_p95": 27.2,
+      "source_frames_per_s": 73.7
+    },
+    {
+      "imgsz": 416,
+      "frame_stride": 1,
+      "processed_frames": 377,
+      "processing_fps": 23.71,
+      "latency_ms_mean": 38.4,
+      "latency_ms_p95": 47.4,
+      "source_frames_per_s": 23.7
+    },
+    {
+      "imgsz": 416,
+      "frame_stride": 2,
+      "processed_frames": 189,
+      "processing_fps": 23.01,
+      "latency_ms_mean": 38.4,
+      "latency_ms_p95": 47.1,
+      "source_frames_per_s": 46.0
+    },
+    {
+      "imgsz": 640,
+      "frame_stride": 1,
+      "processed_frames": 377,
+      "processing_fps": 12.15,
+      "latency_ms_mean": 78.3,
+      "latency_ms_p95": 95.1,
+      "source_frames_per_s": 12.2
+    },
+    {
+      "imgsz": 640,
+      "frame_stride": 2,
+      "processed_frames": 189,
+      "processing_fps": 12.35,
+      "latency_ms_mean": 75.5,
+      "latency_ms_p95": 93.4,
+      "source_frames_per_s": 24.7
+    }
+  ],
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "vcpus": 1,
+    "note": "Development sandbox (1 vCPU), NOT the target laptop; use `training/evaluate.py benchmark` to measure your own machine."
+  }
+}

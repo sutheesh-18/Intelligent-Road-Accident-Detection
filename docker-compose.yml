@@ -1,0 +1,29 @@
+# NOTE: written for convenience; not exercised in the development sandbox (no Docker there).
+# Webcam capture from inside a container needs device pass-through (Linux: devices: ["/dev/video0"]).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-road_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-road_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-road_accidents}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-road_user}:${POSTGRES_PASSWORD:-road_pass}@db:5432/${POSTGRES_DB:-road_accidents}
+      STORAGE_DIR: /data/storage
+      AUTO_CREATE_TABLES: "false"
+    depends_on: { db: { condition: service_healthy } }
+    volumes: [storage:/data/storage, models:/app/ai_models]
+    # devices: ["/dev/video0:/dev/video0"]     # uncomment for a USB webcam on Linux
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes: { pgdata: {}, storage: {}, models: {} }

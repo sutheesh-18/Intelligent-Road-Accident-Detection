@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (RGB triplets) - light is the default, .dark overrides */
+:root {
+  --bg: 242 244 247; --panel: 255 255 255; --raised: 235 239 244; --line: 215 222 232;
+  --ink: 20 30 48; --muted: 94 108 130;
+  --brand: 11 122 75; --brand-ink: 255 255 255;
+  --minor: 47 128 200; --moderate: 196 130 0; --severe: 208 52 56; --ok: 11 122 75;
+}
+.dark {
+  --bg: 14 21 34; --panel: 21 31 49; --raised: 30 43 66; --line: 42 58 86;
+  --ink: 232 237 245; --muted: 142 157 182;
+  --brand: 52 189 128; --brand-ink: 6 24 16;
+  --minor: 91 170 235; --moderate: 242 169 0; --severe: 255 99 99; --ok: 52 189 128;
+}
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { @apply bg-bg text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.recharts-tooltip-wrapper { outline: none; }
+
+/* grid/flex children may shrink below their content width (prevents horizontal overflow on phones) */
+.grid > *, .flex > * { min-width: 0; }
